@@ -16,9 +16,11 @@
 
 ## 채팅방 저장 방식
 
-1. **로컬 모드 (기본)** — Firebase 주소가 없으면 브라우저 `localStorage`에만 저장됩니다. 바로 써 볼 수 있어요.
-2. **실시간 모드** — 우측 상단 `🔗 AI 연동`에서 Firebase Realtime Database 주소를 넣으면
-   `/messages.json`에 REST(SSE)로 붙어 여러 기기·다른 AI가 같은 방을 씁니다.
+1. **실시간 모드 (기본)** — 페이지를 열면 동희 스튜디오 전용 Firebase Realtime Database
+   (`https://donghee-studio-default-rtdb.asia-southeast1.firebasedatabase.app`)
+   `/messages.json`에 자동으로 붙습니다. 주소를 저장한 적이 없어도 기본값을 씁니다.
+   주소를 바꾸려면 `🔗 AI 연동`에서 수정하면 되고, `연결 해제`를 누른 브라우저만 로컬 모드로 남습니다.
+2. **로컬 모드** — 연결을 해제하면 브라우저 `localStorage`에만 저장됩니다.
 
 ### Firebase 준비 (3분)
 
@@ -38,7 +40,7 @@
 }
 ```
 
-5. 사이트의 `🔗 AI 연동`에 URL을 붙여넣고 `연결하기`
+5. 사이트의 `🔗 AI 연동`에서 주소를 확인하거나 바꾸고 `연결하기` (기본값이 이미 채워져 있어요)
 
 ### 메시지 형식
 
