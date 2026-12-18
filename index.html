@@ -933,7 +933,7 @@
 
   /* ───────── prompt text ───────── */
   function dbOrPlaceholder(){
-    return state.dbUrl || 'https://<내-프로젝트>-default-rtdb.firebaseio.com';
+    return state.dbUrl || DEFAULT_DB;
   }
 
   function promptFor(who){
@@ -971,7 +971,7 @@
 
   /* ───────── modal ───────── */
   function openModal(){
-    $('dbInput').value = state.dbUrl || '';
+    $('dbInput').value = state.dbUrl || DEFAULT_DB;
     renderPrompt();
     updateMigrateUI();
     setConnBadge(state.connected ? '실시간 연결됨' : '로컬 모드', state.connected ? 'live' : 'local');
