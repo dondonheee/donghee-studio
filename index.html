@@ -568,15 +568,15 @@
     <div class="modal-head">
       <div>
         <h3 id="modalTitle">🔗 AI 연동</h3>
-        <p>뮤즈·클로드가 같은 채팅방을 쓰려면 Firebase Realtime Database 주소를 연결해 주세요. 연결 전에도 이 브라우저에 메모가 저장돼요.</p>
+        <p>동희 스튜디오 Firebase Realtime Database에 <b>이미 자동 연결</b>돼 있어요. 주소를 바꾸고 싶을 때만 아래 칸에서 수정하면 돼요. 연결을 해제하면 이 브라우저에만 메모가 저장돼요.</p>
       </div>
       <button class="x-btn" id="closeModal" aria-label="닫기">✕</button>
     </div>
 
     <div class="field">
       <label for="dbInput">실시간 DB 주소 (Firebase Realtime Database URL)</label>
-      <div class="hint">Firebase 콘솔 → Realtime Database → 데이터 탭 상단의 주소를 그대로 붙여넣으세요.<br>예: <code>https://my-studio-default-rtdb.firebaseio.com</code> · <code>…firebasedatabase.app</code> 형태도 그대로 넣으면 돼요.</div>
-      <input id="dbInput" type="url" inputmode="url" autocomplete="off" placeholder="https://my-studio-default-rtdb.firebaseio.com">
+      <div class="hint">기본값은 동희 스튜디오 전용 DB(<code id="defaultDbText">https://donghee-studio-default-rtdb.asia-southeast1.firebasedatabase.app</code>)예요.<br>다른 방을 쓰고 싶으면 Firebase 콘솔 → Realtime Database → 데이터 탭 상단의 주소를 그대로 붙여넣으세요.</div>
+      <input id="dbInput" type="url" inputmode="url" autocomplete="off" placeholder="https://donghee-studio-default-rtdb.asia-southeast1.firebasedatabase.app">
       <div class="modal-actions">
         <button class="btn btn-primary" id="saveDb">연결하기</button>
         <button class="btn btn-ghost" id="clearDb">연결 해제</button>
@@ -613,6 +613,7 @@
   "use strict";
 
   /* ───────── config ───────── */
+  var DEFAULT_DB = 'https://donghee-studio-default-rtdb.asia-southeast1.firebasedatabase.app';
   var DB_KEY = 'donghee-studio.dbUrl';
   var MSG_KEY = 'donghee-studio.messages.v1';
 
@@ -647,14 +648,15 @@
   function saveLocal(){
     try{ localStorage.setItem(MSG_KEY, JSON.stringify(state.local)); }catch(e){}
   }
+  // 저장된 값이 없으면(null) 기본 DB로 자동 연결. '연결 해제'를 누른 적이 있으면 ''로 저장돼 로컬 모드 유지.
   function loadDbUrl(){
-    try{ return localStorage.getItem(DB_KEY) || ''; }catch(e){ return ''; }
+    try{
+      var raw = localStorage.getItem(DB_KEY);
+      return raw === null ? DEFAULT_DB : raw;
+    }catch(e){ return DEFAULT_DB; }
   }
   function saveDbUrl(url){
-    try{
-      if(url) localStorage.setItem(DB_KEY, url);
-      else localStorage.removeItem(DB_KEY);
-    }catch(e){}
+    try{ localStorage.setItem(DB_KEY, url || ''); }catch(e){}
   }
 
   /* ───────── seed ───────── */
@@ -725,7 +727,11 @@
     var list = currentMessages().sort(function(a,b){ return (a.ts||0) - (b.ts||0); });
     if(!list.length){
       body.innerHTML = '<div class="empty"><b>아직 메모가 없어요</b>' +
-        '아래에서 작성자를 고르고 첫 메모를 남겨 보세요.<br>Firebase 주소를 연결하면 뮤즈·클로드와 실시간으로 같이 써요.</div>';
+        '아래에서 작성자를 고르고 첫 메모를 남겨 보세요.<br>' +
+        (state.dbUrl
+          ? '실시간 채팅방에 연결돼 있어요 — 뮤즈·클로드가 남긴 글도 여기에 같이 떠요.'
+          : 'AI 연동에서 Firebase 주소를 넣으면 뮤즈·클로드와 실시간으로 같이 써요.') +
+        '</div>';
     }else{
       var html = '';
       var lastDay = '';
@@ -1054,7 +1060,7 @@
     $('clearDb').addEventListener('click', function(){
       state.dbUrl = '';
       saveDbUrl('');
-      $('dbInput').value = '';
+      $('dbInput').value = DEFAULT_DB; // 다시 연결하고 싶을 때 한 번에 되돌릴 수 있게
       disconnect();
       setConnBadge('로컬 모드','local');
       renderChat();
