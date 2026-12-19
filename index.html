@@ -1087,11 +1087,13 @@
           body.scrollTop = target;
         }
       }else{
-        // 모바일: 대화창이 페이지와 함께 스크롤 — 헤더·접기 버튼은 남기고 해당 글을 맨 위로
+        // 모바일: 대화창이 페이지와 함께 스크롤 — 헤더·접기 버튼을 남겨도 해당 글이 첫 화면에 들어오면 헤더부터, 아니면 해당 글을 맨 위로
         var head = card ? card.querySelector('.chat-head') : null;
         var bar = card ? card.querySelector('.chat-toggle-row') : null;
-        var offset = (head ? head.offsetHeight : 0) + (bar ? bar.offsetHeight : 0) + 10;
-        var top = window.pageYOffset + el.getBoundingClientRect().top - offset;
+        var headerH = (head ? head.offsetHeight : 0) + (bar ? bar.offsetHeight : 0);
+        var cardTop = window.pageYOffset + card.getBoundingClientRect().top - 8;
+        var elTop = window.pageYOffset + el.getBoundingClientRect().top;
+        var top = (elTop - cardTop <= window.innerHeight - 170) ? cardTop : (elTop - headerH - 8);
         top = Math.max(0, top);
         try{ window.scrollTo({ top: top, behavior:'smooth' }); }catch(e){ window.scrollTop = top; }
       }
