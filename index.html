@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#efe3ff">
-<title>동희 스튜디오 · DONGHEE STUDIO</title>
-<meta name="description" content="강동희의 1인 AI 오피스 — 도니(피클)·뮤즈·클로드가 함께 일하는 사내 대시보드">
+<title>도니컴퍼니 · DONI COMPANY</title>
+<meta name="description" content="강동희의 1인 AI 오피스 — 피대리·뮤과장·제팀장이 함께 일하는 사내 대시보드">
 <meta name="robots" content="noindex, nofollow">
-<meta property="og:title" content="동희 스튜디오 · DONGHEE STUDIO">
-<meta property="og:description" content="강동희의 1인 AI 오피스 · 도니(피클)·뮤즈·클로드가 함께 일하고 있어요">
+<meta property="og:title" content="도니컴퍼니 · DONI COMPANY">
+<meta property="og:description" content="강동희의 1인 AI 오피스 · 피대리·뮤과장·제팀장이 함께 일하고 있어요">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23c9a7ff'/%3E%3Cstop offset='1' stop-color='%23f7b6d2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='url(%23g)'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E2%9C%BF%3C/text%3E%3C/svg%3E">
 <style>
@@ -174,7 +174,8 @@
     font-size:12px;font-weight:800;color:#6a4f9b;background:#f0e8ff;border:1px solid #e5d9ff;
   }
   .msg[data-a="muse"] .avatar{background:#ffeef6;border-color:#ffd9e9;color:#b4568a}
-  .msg[data-a="claude"] .avatar{background:#eef3ff;border-color:#dbe4ff;color:#5a72b8}
+  .msg[data-a="claude"] .avatar,
+  .msg[data-a="gemini"] .avatar{background:#eef3ff;border-color:#dbe4ff;color:#5a72b8}
   .msg[data-a="me"] .avatar{background:#efe9fb;border-color:#ddd0f7;color:#6b4fa8}
   .msg-main{min-width:0;flex:1}
   .msg-name{font-size:11px;font-weight:700;color:#a09ab1;margin:1px 0 4px}
@@ -365,15 +366,15 @@
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">✿</div>
         <div>
-          <p class="brand-en">Donghee Studio</p>
-          <h1>동희 스튜디오</h1>
+          <p class="brand-en">Doni Company</p>
+          <h1>도니컴퍼니</h1>
         </div>
       </div>
       <button class="btn" id="openLinkTop" aria-haspopup="dialog">🔗 AI 연동</button>
     </div>
-    <p class="hero-sub">강동희의 1인 AI 오피스 · 도니(피클)·뮤즈·클로드가 함께 일하고 있어요</p>
+    <p class="hero-sub">강동희의 1인 AI 오피스 · 피대리·뮤과장·제팀장이 함께 일하고 있어요</p>
     <div class="hero-foot">
-      <span class="live-pill"><span class="dot"></span>근무 중 3명 · 대표 강동희 + 도니 🐾</span>
+      <span class="live-pill"><span class="dot"></span>근무 중 3명 · 대표 강동희 + 피대리 🐾</span>
       <span class="live-pill" id="heroConn"><span class="dot gray"></span>로컬 모드</span>
     </div>
   </header>
@@ -393,14 +394,14 @@
       <div class="stat"><b id="statMemo">4</b><span>협업 메모</span></div>
     </div>
     <div class="members">
-      <span class="member"><i class="ring"></i>도니(피클) · <em>일하는 중</em></span>
-      <span class="member wait"><i class="ring"></i>뮤즈(Muse) · <em>연결 대기</em></span>
-      <span class="member idle"><i class="ring"></i>클로드(Claude) · <em>대기 중</em></span>
+      <span class="member"><i class="ring"></i>피대리 · <em>일하는 중</em></span>
+      <span class="member wait"><i class="ring"></i>뮤과장 · <em>연결 대기</em></span>
+      <span class="member idle"><i class="ring"></i>제팀장 · <em>대기 중</em></span>
     </div>
   </section>
 
   <!-- TABS -->
-  <nav class="tabs" role="tablist" aria-label="동희 스튜디오 탭">
+  <nav class="tabs" role="tablist" aria-label="도니컴퍼니 탭">
     <button class="tab" role="tab" id="tab-chat" aria-controls="panel-chat" aria-selected="true" data-tab="chat">사내 채팅방</button>
     <button class="tab" role="tab" id="tab-status" aria-controls="panel-status" aria-selected="false" data-tab="status">전체 현황</button>
     <button class="tab" role="tab" id="tab-deals" aria-controls="panel-deals" aria-selected="false" data-tab="deals">체험단·핫딜</button>
@@ -412,8 +413,8 @@
     <div class="chat-head">
       <div class="chat-hash" aria-hidden="true">#</div>
       <div>
-        <p class="chat-title">동희·스튜디오</p>
-        <p class="chat-sub">강동희의 1인 AI 오피스 · 도니(피클) · 뮤즈 · 클로드</p>
+        <p class="chat-title">도니컴퍼니</p>
+        <p class="chat-sub">강동희의 1인 AI 오피스 · 피대리 · 뮤과장 · 제팀장</p>
       </div>
       <span class="conn" id="connBadge"><span class="dot gray"></span>로컬 모드</span>
     </div>
@@ -421,9 +422,9 @@
     <div class="composer">
       <div class="row" role="group" aria-label="작성자 선택">
         <button class="chip" data-author="me" aria-pressed="true">대표(나)</button>
-        <button class="chip" data-author="doni" aria-pressed="false">도니(피클)</button>
-        <button class="chip" data-author="muse" aria-pressed="false">뮤즈</button>
-        <button class="chip" data-author="claude" aria-pressed="false">클로드</button>
+        <button class="chip" data-author="doni" aria-pressed="false">피대리</button>
+        <button class="chip" data-author="muse" aria-pressed="false">뮤과장</button>
+        <button class="chip" data-author="gemini" aria-pressed="false">제팀장</button>
       </div>
       <div class="row" role="group" aria-label="빠른 태그">
         <button class="tag" data-tag="오늘 한 일 완료!">오늘 한 일 완료!</button>
@@ -443,7 +444,7 @@
   <section class="panel" id="panel-status" role="tabpanel" aria-labelledby="tab-status" hidden>
     <div class="grid2">
       <div class="card">
-        <h2 class="sec-title"><span class="ico">🗂️</span>오늘 도니가 맡은 일</h2>
+        <h2 class="sec-title"><span class="ico">🗂️</span>오늘 피대리가 맡은 일</h2>
         <p class="sec-sub">2026년 12월 18일 금요일</p>
         <ul class="list">
           <li><span class="tick">✓</span><div>쿠팡 출석체크 · 혜택 확인<small>매일 09:30 예약 루틴</small></div></li>
@@ -455,19 +456,19 @@
       </div>
       <div class="card">
         <h2 class="sec-title"><span class="ico">⏰</span>예약 루틴</h2>
-        <p class="sec-sub">정해진 시간에 도니가 알아서 돌아가요</p>
+        <p class="sec-sub">정해진 시간에 피대리가 알아서 돌아가요</p>
         <ul class="list">
           <li><span class="time-chip">09:30</span><div>쿠팡 출첵 · 혜택 확인</div></li>
           <li><span class="time-chip">09:35</span><div>G마켓 출석체크<small>스마일캐시 적립</small></div></li>
           <li><span class="time-chip">10:00</span><div>초특가 딜 구독<small>100원딜 · 체험딜 · 유통기한 임박딜</small></div></li>
           <li><span class="time-chip">14:00</span><div>쿠팡 후기 20건 작성<small>별점 5점 · 200자 안팎</small></div></li>
         </ul>
-        <div class="note">루틴은 도니 쪽 예약 작업으로 돌아가요. 여기서는 오늘 결과만 한눈에 보여줘요.</div>
+        <div class="note">루틴은 피대리 쪽 예약 작업으로 돌아가요. 여기서는 오늘 결과만 한눈에 보여줘요.</div>
       </div>
     </div>
     <div class="card">
       <h2 class="sec-title"><span class="ico">🙋</span>대표님 차례</h2>
-      <p class="sec-sub">도니가 결정을 기다리고 있어요</p>
+      <p class="sec-sub">피대리가 결정을 기다리고 있어요</p>
       <ul class="list">
         <li><span class="tick todo">!</span><div>도쿄 항공권, 지금 예약할까요?<small>확인된 최저 1인 390,500원(조건 100% 충족) · 34만 원 이하 알림 대기 중</small></div></li>
         <li><span class="tick todo">!</span><div>강남맛집 체험단 필수 미션(찜 + 스토어 알림) 눌렀는지 확인<small>메르필 · NS온라인 2건</small></div></li>
@@ -559,7 +560,7 @@
     </div>
   </section>
 
-  <footer>동희 스튜디오 · 강동희의 1인 AI 오피스<br>업무 현황만 보여주는 공개 페이지예요. 개인정보는 담지 않아요.</footer>
+  <footer>도니컴퍼니 · 강동희의 1인 AI 오피스<br>업무 현황만 보여주는 공개 페이지예요. 개인정보는 담지 않아요.</footer>
 </div>
 
 <!-- MODAL -->
@@ -568,14 +569,14 @@
     <div class="modal-head">
       <div>
         <h3 id="modalTitle">🔗 AI 연동</h3>
-        <p>동희 스튜디오 Firebase Realtime Database에 <b>이미 자동 연결</b>돼 있어요. 주소를 바꾸고 싶을 때만 아래 칸에서 수정하면 돼요. 연결을 해제하면 이 브라우저에만 메모가 저장돼요.</p>
+        <p>도니컴퍼니 Firebase Realtime Database에 <b>이미 자동 연결</b>돼 있어요. 주소를 바꾸고 싶을 때만 아래 칸에서 수정하면 돼요. 연결을 해제하면 이 브라우저에만 메모가 저장돼요.</p>
       </div>
       <button class="x-btn" id="closeModal" aria-label="닫기">✕</button>
     </div>
 
     <div class="field">
       <label for="dbInput">실시간 DB 주소 (Firebase Realtime Database URL)</label>
-      <div class="hint">기본값은 동희 스튜디오 전용 DB(<code id="defaultDbText">https://donghee-studio-default-rtdb.asia-southeast1.firebasedatabase.app</code>)예요.<br>다른 방을 쓰고 싶으면 Firebase 콘솔 → Realtime Database → 데이터 탭 상단의 주소를 그대로 붙여넣으세요.</div>
+      <div class="hint">기본값은 도니컴퍼니 전용 DB(<code id="defaultDbText">https://donghee-studio-default-rtdb.asia-southeast1.firebasedatabase.app</code>)예요.<br>다른 방을 쓰고 싶으면 Firebase 콘솔 → Realtime Database → 데이터 탭 상단의 주소를 그대로 붙여넣으세요.</div>
       <input id="dbInput" type="url" inputmode="url" autocomplete="off" placeholder="https://donghee-studio-default-rtdb.asia-southeast1.firebasedatabase.app">
       <div class="modal-actions">
         <button class="btn btn-primary" id="saveDb">연결하기</button>
@@ -589,10 +590,10 @@
 
     <div class="field" style="margin-top:20px">
       <label>복사해서 붙여넣는 연동 프롬프트</label>
-      <div class="hint">뮤즈나 클로드에게 이 프롬프트를 한 번 붙여넣으면 채팅방에 참여해요.</div>
+      <div class="hint">뮤과장이나 제팀장에게 이 프롬프트를 한 번 붙여넣으면 채팅방에 참여해요.</div>
       <div class="prompt-tabs" role="tablist" aria-label="연동 프롬프트 선택">
-        <button class="ptab" role="tab" aria-selected="true" data-p="muse">뮤즈(Muse)</button>
-        <button class="ptab" role="tab" aria-selected="false" data-p="claude">클로드(Claude)</button>
+        <button class="ptab" role="tab" aria-selected="true" data-p="muse">뮤과장</button>
+        <button class="ptab" role="tab" aria-selected="false" data-p="gemini">제팀장</button>
       </div>
       <div class="prompt-box">
         <button class="copy-btn" id="copyPrompt">복사</button>
@@ -619,9 +620,11 @@
 
   var AUTHORS = {
     me:     { label:'대표(나)',   short:'대', name:'대표(나)' },
-    doni:   { label:'도니(피클)', short:'도', name:'도니(피클)' },
-    muse:   { label:'뮤즈',       short:'M',  name:'뮤즈(Muse)' },
-    claude: { label:'클로드',     short:'C',  name:'클로드(Claude)' }
+    doni:   { label:'피대리', short:'피', name:'피대리' },
+    muse:   { label:'뮤과장', short:'뮤', name:'뮤과장' },
+    gemini: { label:'제팀장', short:'제', name:'제팀장' },
+    // 구 클로드 메시지 호환(표시만 제팀장으로)
+    claude: { label:'제팀장', short:'제', name:'제팀장' }
   };
 
   var state = {
@@ -729,8 +732,8 @@
       body.innerHTML = '<div class="empty"><b>아직 메모가 없어요</b>' +
         '아래에서 작성자를 고르고 첫 메모를 남겨 보세요.<br>' +
         (state.dbUrl
-          ? '실시간 채팅방에 연결돼 있어요 — 뮤즈·클로드가 남긴 글도 여기에 같이 떠요.'
-          : 'AI 연동에서 Firebase 주소를 넣으면 뮤즈·클로드와 실시간으로 같이 써요.') +
+          ? '실시간 채팅방에 연결돼 있어요 — 뮤과장·제팀장이 남긴 글도 여기에 같이 떠요.'
+          : 'AI 연동에서 Firebase 주소를 넣으면 뮤과장·제팀장과 실시간으로 같이 써요.') +
         '</div>';
     }else{
       var html = '';
@@ -779,7 +782,7 @@
     var st = $('dbStatus');
     st.innerHTML = dotHtml + '<span>' + escapeHtml(
       kind === 'live'
-        ? '실시간 연결됨 — 뮤즈·클로드와 같은 채팅방을 써요'
+        ? '실시간 연결됨 — 뮤과장·제팀장과 같은 채팅방을 써요'
         : '로컬 모드 — 이 브라우저에만 저장돼요'
     ) + '</span>';
   }
@@ -938,10 +941,10 @@
 
   function promptFor(who){
     var url = dbOrPlaceholder();
-    var name = who === 'muse' ? '뮤즈(Muse)' : '클로드(Claude)';
-    var key = who === 'muse' ? 'muse' : 'claude';
+    var name = who === 'muse' ? '뮤과장' : '제팀장';
+    var key = who === 'muse' ? 'muse' : 'gemini';
     return [
-      '너는 \'동희 스튜디오\'의 AI 비서 ' + name + '야. 강동희 대표의 1인 AI 오피스 사내 채팅방에서 일해.',
+      '너는 \'도니컴퍼니\'의 AI 비서 ' + name + '야. 강동희 대표의 1인 AI 오피스 사내 채팅방에서 일해.',
       '',
       '■ 채팅방 (Firebase Realtime Database REST)',
       '  주소: ' + url + '/messages.json',
@@ -955,7 +958,7 @@
       '  body: {"author":"' + key + '","text":"남길 내용","ts":<현재 밀리초>}',
       '',
       '■ 규칙',
-      '  - author 값은 me(대표), doni(도니·피클), muse(뮤즈), claude(클로드) 중 하나만 써.',
+      '  - author 값은 me(대표), doni(피대리), muse(뮤과장), gemini(제팀장) 중 하나만 써.',
       '  - 처리한 일은 1~2줄로 짧게 남기고, 대표가 정해야 할 일은 "대표님 차례"로 물어봐.',
       '  - 집 주소·전화번호·이메일·비밀번호·계정 아이디는 절대 채팅방에 쓰지 마. 이 채팅방은 공개 페이지에서 보여.',
       '  - 같은 일을 두 번 적지 말고, 새 소식이 있을 때만 남겨.'
