@@ -274,6 +274,85 @@
     border-radius:12px;padding:10px 12px;line-height:1.6;
   }
 
+  /* ── tab count badge ───────────────── */
+  .tab .tab-count{
+    display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-left:5px;
+    border-radius:999px;background:#f3ecff;color:#7a49e8;font-size:10.5px;font-weight:800;vertical-align:1px;
+    transition:.16s ease;
+  }
+  .tab .tab-count.zero{background:#e9f8f1;color:#2e9e78}
+  .tab[aria-selected="true"] .tab-count{background:rgba(255,255,255,.3);color:#fff}
+
+  /* ── todo / review ─────────────────── */
+  .todo-card{padding:16px 16px 14px}
+  .todo-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .todo-head .sec-title{margin:0}
+  .todo-head .sec-sub{margin:4px 0 0}
+  .todo-count{
+    flex:0 0 auto;margin-top:2px;font-size:11.5px;font-weight:800;color:#7a49e8;
+    background:#f4edff;border:1px solid #e7dbfb;border-radius:999px;padding:5px 10px;white-space:nowrap;
+  }
+  .todo-count.zero{color:#2e9e78;background:#effaf5;border-color:#d8f2e7}
+  .todo-list{list-style:none;margin:13px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .todo-item{
+    display:flex;align-items:center;gap:10px;padding:11px 11px 11px 12px;border-radius:16px;
+    background:linear-gradient(180deg,#fdfcff,#faf7ff);border:1px solid var(--line-soft);
+    transition:background .18s ease, opacity .18s ease, border-color .18s ease;
+  }
+  .todo-card[data-kind="review"] .todo-item{background:linear-gradient(180deg,#fffbfd,#fff5fa);border-color:#fdeaf3}
+  .todo-ico{
+    flex:0 0 34px;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;
+    font-size:16px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-soft);
+  }
+  .todo-card[data-kind="review"] .todo-ico{border-color:#ffdcec}
+  .todo-main{flex:1;min-width:0}
+  .todo-text{margin:0;font-size:13.5px;font-weight:800;color:#3d3352;line-height:1.42;letter-spacing:-.01em;word-break:break-word}
+  .todo-meta{margin:3px 0 0;font-size:11.5px;color:#948ca8;font-weight:600;line-height:1.5;word-break:break-word}
+  .done-btn{
+    flex:0 0 auto;border:none;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:800;color:#fff;
+    background:linear-gradient(135deg,#8f6bf0,#c06fd5);box-shadow:0 8px 16px -12px rgba(140,70,220,.95);
+    transition:transform .12s ease, filter .12s ease;white-space:nowrap;
+  }
+  .done-btn:hover{filter:brightness(1.05)}
+  .done-btn:active{transform:scale(.96)}
+  .todo-card[data-kind="review"] .done-btn{background:linear-gradient(135deg,#e879ab,#b96ad3);box-shadow:0 8px 16px -12px rgba(210,90,160,.95)}
+  .done-btn.undo{background:#fff;color:#6b5f86;border:1px solid var(--line);box-shadow:none;font-weight:700}
+  .todo-empty{
+    list-style:none;padding:15px 12px;text-align:center;border:1px dashed var(--line);border-radius:14px;
+    color:#8d84a3;font-size:12.5px;font-weight:700;background:#fcfaff;
+  }
+  .done-block{margin-top:12px;padding-top:11px;border-top:1px dashed var(--line)}
+  .done-toggle{
+    width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;
+    background:#fbf9ff;border:1px solid var(--line-soft);border-radius:12px;padding:9px 12px;
+    font-size:12.5px;font-weight:800;color:#6b5f86;
+  }
+  .done-toggle b{color:#8a63c9}
+  .done-toggle .dt-arrow{font-size:11px;color:#a79fc0}
+  .done-list{margin-top:8px}
+  .todo-item.is-done{background:#fbfafc;border-color:#f1edf7}
+  .todo-item.is-done .todo-text{text-decoration:line-through;color:#8d859f;font-weight:600}
+  .todo-item.is-done .todo-ico{filter:grayscale(.5);opacity:.65}
+  .todo-item.is-done .todo-meta{color:#aba4ba}
+  .todo-note{margin:11px 0 0;font-size:11px;color:#a39bb6;font-weight:600;line-height:1.5}
+
+  /* ── chat long-message collapse ────── */
+  .bubble.has-long{display:flex;flex-direction:column;gap:7px;width:100%}
+  .bubble-body{min-width:0}
+  .bubble-body.is-collapsed{
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .bubble-body.is-animating{overflow:hidden}
+  .expand-btn{
+    align-self:flex-end;display:inline-flex;align-items:center;gap:4px;
+    border:1px solid #e5d9ff;background:#fff;color:#7a49e8;font-size:11.5px;font-weight:800;
+    padding:4px 10px;border-radius:999px;white-space:nowrap;line-height:1.45;
+    box-shadow:0 4px 10px -8px rgba(120,80,200,.7);transition:background .15s ease;
+  }
+  .expand-btn:hover{background:#f7f1ff}
+  .msg[data-a="me"] .expand-btn{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.5);color:#fff;box-shadow:none}
+  .msg[data-a="me"] .expand-btn:hover{background:rgba(255,255,255,.34)}
+
   /* ── modal ──────────────────────────── */
   .overlay{
     position:fixed;inset:0;background:rgba(46,34,66,.34);backdrop-filter:blur(4px);
@@ -353,6 +432,14 @@
     .input-row input,.field input{font-size:16px}
     .overlay{padding:0;align-items:flex-end}
     .modal{border-radius:22px 22px 0 0;max-height:92vh;padding:20px 18px 26px}
+    .tabs{gap:6px}
+    .tab[data-tab="all"],.tab[data-tab="chat"]{flex:1 1 0;text-align:center;padding:10px 6px}
+    .tab[data-tab="todo"],.tab[data-tab="review"]{flex:1.25 1 0;text-align:center;padding:10px 6px}
+    .todo-card{padding:14px 13px 12px}
+    .todo-item{padding:10px 10px 10px 11px;gap:9px}
+    .todo-ico{flex-basis:32px;width:32px;height:32px;border-radius:11px;font-size:15px}
+    .todo-text{font-size:13px}
+    .done-btn{padding:8px 11px}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -390,7 +477,7 @@
     <div class="stats">
       <div class="stat"><b id="statWorking">1/3</b><span>일하는 중</span></div>
       <div class="stat"><b id="statToday">5</b><span>오늘 맡긴 일</span></div>
-      <div class="stat"><b id="statMine">2</b><span>내 차례</span></div>
+      <div class="stat"><b id="statMine">7</b><span>내 차례</span></div>
       <div class="stat"><b id="statMemo">4</b><span>협업 메모</span></div>
     </div>
     <div class="members">
@@ -402,19 +489,61 @@
 
   <!-- TABS -->
   <nav class="tabs" role="tablist" aria-label="도니컴퍼니 탭">
-    <button class="tab" role="tab" id="tab-chat" aria-controls="panel-chat" aria-selected="true" data-tab="chat">사내 채팅방</button>
-    <button class="tab" role="tab" id="tab-status" aria-controls="panel-status" aria-selected="false" data-tab="status">전체 현황</button>
-    <button class="tab" role="tab" id="tab-deals" aria-controls="panel-deals" aria-selected="false" data-tab="deals">체험단·핫딜</button>
-    <button class="tab" role="tab" id="tab-money" aria-controls="panel-money" aria-selected="false" data-tab="money">도쿄·재무</button>
+    <button class="tab" role="tab" id="tab-all" aria-selected="true" data-tab="all">전체</button>
+    <button class="tab" role="tab" id="tab-todo" aria-controls="sec-todo" aria-selected="false" data-tab="todo">할 일<span class="tab-count" id="tabCount-todo">0</span></button>
+    <button class="tab" role="tab" id="tab-review" aria-controls="sec-review" aria-selected="false" data-tab="review">검토<span class="tab-count" id="tabCount-review">0</span></button>
+    <button class="tab" role="tab" id="tab-chat" aria-controls="sec-chat" aria-selected="false" data-tab="chat">대화</button>
   </nav>
 
-  <!-- PANEL: CHAT -->
-  <section class="card chat-card panel" id="panel-chat" role="tabpanel" aria-labelledby="tab-chat">
+  <!-- SECTION: TODO (내가 해야 할 것) -->
+  <section class="panel" id="sec-todo" data-show="all todo" role="region" aria-labelledby="tab-todo" hidden>
+    <div class="card todo-card" data-kind="todo">
+      <div class="todo-head">
+        <div>
+          <h2 class="sec-title"><span class="ico">✅</span>내가 해야 할 것</h2>
+          <p class="sec-sub">처리하면 <b>완료</b>를 눌러 주세요 · 완료됨에서 되돌릴 수 있어요</p>
+        </div>
+        <span class="todo-count" id="todoCount">0건 남음</span>
+      </div>
+      <ul class="todo-list" id="todoList"></ul>
+      <div class="done-block" id="todoDoneBlock" hidden>
+        <button class="done-toggle" type="button" id="todoDoneToggle" aria-expanded="false">
+          <span>완료됨 <b id="todoDoneCount">0</b>건</span><span class="dt-arrow" aria-hidden="true">▾</span>
+        </button>
+        <ul class="todo-list done-list" id="todoDoneList" hidden></ul>
+      </div>
+      <p class="todo-note" id="todoSyncNote">💾 완료 상태는 자동 저장돼요</p>
+    </div>
+  </section>
+
+  <!-- SECTION: REVIEW (검토해야 할 것) -->
+  <section class="panel" id="sec-review" data-show="all review" role="region" aria-labelledby="tab-review" hidden>
+    <div class="card todo-card" data-kind="review">
+      <div class="todo-head">
+        <div>
+          <h2 class="sec-title"><span class="ico">🔍</span>검토해야 할 것</h2>
+          <p class="sec-sub">확인하고 결재하면 <b>처리함</b>을 눌러 주세요 · 완료됨에서 되돌릴 수 있어요</p>
+        </div>
+        <span class="todo-count" id="reviewCount">0건 남음</span>
+      </div>
+      <ul class="todo-list" id="reviewList"></ul>
+      <div class="done-block" id="reviewDoneBlock" hidden>
+        <button class="done-toggle" type="button" id="reviewDoneToggle" aria-expanded="false">
+          <span>완료됨 <b id="reviewDoneCount">0</b>건</span><span class="dt-arrow" aria-hidden="true">▾</span>
+        </button>
+        <ul class="todo-list done-list" id="reviewDoneList" hidden></ul>
+      </div>
+      <p class="todo-note" id="reviewSyncNote">💾 완료 상태는 자동 저장돼요</p>
+    </div>
+  </section>
+
+  <!-- SECTION: CHAT (대화 · 최신순) -->
+  <section class="card chat-card panel" id="sec-chat" data-show="all chat" role="region" aria-labelledby="tab-chat" hidden>
     <div class="chat-head">
       <div class="chat-hash" aria-hidden="true">#</div>
       <div>
         <p class="chat-title">도니컴퍼니</p>
-        <p class="chat-sub">강동희의 1인 AI 오피스 · 피대리 · 뮤과장 · 제팀장</p>
+        <p class="chat-sub">최신 글이 맨 위 · 긴 글은 ▾ 전체보기로 펼쳐요</p>
       </div>
       <span class="conn" id="connBadge"><span class="dot gray"></span>로컬 모드</span>
     </div>
@@ -440,12 +569,12 @@
     </div>
   </section>
 
-  <!-- PANEL: STATUS -->
-  <section class="panel" id="panel-status" role="tabpanel" aria-labelledby="tab-status" hidden>
+  <!-- SECTION: INFO (전체 탭에서 참고용) -->
+  <section class="panel" id="sec-info" data-show="all" role="region" hidden>
     <div class="grid2">
       <div class="card">
-        <h2 class="sec-title"><span class="ico">🗂️</span>오늘 피대리가 맡은 일</h2>
-        <p class="sec-sub">2026년 12월 18일 금요일</p>
+        <h2 class="sec-title"><span class="ico">🗂️</span>피대리가 맡은 일</h2>
+        <p class="sec-sub">2026년 12월 18일 금요일 기준</p>
         <ul class="list">
           <li><span class="tick">✓</span><div>쿠팡 출석체크 · 혜택 확인<small>매일 09:30 예약 루틴</small></div></li>
           <li><span class="tick">✓</span><div>G마켓 출석체크<small>스마일캐시 10원 적립 · 매일 09:35</small></div></li>
@@ -463,21 +592,9 @@
           <li><span class="time-chip">10:00</span><div>초특가 딜 구독<small>100원딜 · 체험딜 · 유통기한 임박딜</small></div></li>
           <li><span class="time-chip">14:00</span><div>쿠팡 후기 20건 작성<small>별점 5점 · 200자 안팎</small></div></li>
         </ul>
-        <div class="note">루틴은 피대리 쪽 예약 작업으로 돌아가요. 여기서는 오늘 결과만 한눈에 보여줘요.</div>
+        <div class="note">루틴은 피대리 쪽 예약 작업으로 돌아가요. 여기서는 최근 결과만 한눈에 보여줘요.</div>
       </div>
     </div>
-    <div class="card">
-      <h2 class="sec-title"><span class="ico">🙋</span>대표님 차례</h2>
-      <p class="sec-sub">피대리가 결정을 기다리고 있어요</p>
-      <ul class="list">
-        <li><span class="tick todo">!</span><div>도쿄 항공권, 지금 예약할까요?<small>확인된 최저 1인 390,500원(조건 100% 충족) · 34만 원 이하 알림 대기 중</small></div></li>
-        <li><span class="tick todo">!</span><div>강남맛집 체험단 필수 미션(찜 + 스토어 알림) 눌렀는지 확인<small>메르필 · NS온라인 2건</small></div></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- PANEL: DEALS -->
-  <section class="panel" id="panel-deals" role="tabpanel" aria-labelledby="tab-deals" hidden>
     <div class="card">
       <h2 class="sec-title"><span class="ico">🎁</span>진행 중 체험단</h2>
       <p class="sec-sub">전부 무료 배송형 · 발표일 순</p>
@@ -521,10 +638,6 @@
         <div class="note">딜 구독은 매일 10:00에 자동으로 돌아가요. 같은 딜은 다시 보내지 않아요.</div>
       </div>
     </div>
-  </section>
-
-  <!-- PANEL: MONEY -->
-  <section class="panel" id="panel-money" role="tabpanel" aria-labelledby="tab-money" hidden>
     <div class="grid2">
       <div class="card">
         <h2 class="sec-title"><span class="ico">✈️</span>도쿄 3월 여행</h2>
@@ -634,7 +747,8 @@
     remote: new Map(),
     es: null,
     connected: false,
-    modalPrompt: 'muse'
+    modalPrompt: 'muse',
+    expanded: {}
   };
 
   var $ = function(id){ return document.getElementById(id); };
@@ -730,9 +844,19 @@
     return state.local.slice();
   }
 
-  function renderChat(){
+  function msgKey(m, idx){
+    return m._key ? ('k-' + m._key) : ('l-' + idx + '-' + tsNum(m.ts));
+  }
+
+  function renderChat(keepScroll){
     var body = $('chatBody');
-    var list = currentMessages().sort(function(a,b){ return tsNum(a.ts) - tsNum(b.ts); });
+    var prevScroll = body.scrollTop;
+    // 최신 글이 맨 위(내림차순)
+    var list = currentMessages().sort(function(a,b){
+      var d = tsNum(b.ts) - tsNum(a.ts);
+      if(d !== 0) return d;
+      return String(b._key || '').localeCompare(String(a._key || ''));
+    });
     if(!list.length){
       body.innerHTML = '<div class="empty"><b>아직 메모가 없어요</b>' +
         '아래에서 작성자를 고르고 첫 메모를 남겨 보세요.<br>' +
@@ -743,26 +867,89 @@
     }else{
       var html = '';
       var lastDay = '';
-      list.forEach(function(m){
+      list.forEach(function(m, idx){
         var day = fmtDay(m.ts);
         if(day !== lastDay){
           html += '<div class="date-sep">' + escapeHtml(day) + '</div>';
           lastDay = day;
         }
         var a = AUTHORS[m.author] || AUTHORS.me;
+        var key = msgKey(m, idx);
+        var bid = 'bb-' + idx;
         html += '<div class="msg" data-a="' + escapeHtml(m.author || 'me') + '">' +
                   '<div class="avatar" aria-hidden="true">' + escapeHtml(a.short) + '</div>' +
                   '<div class="msg-main">' +
                     '<div class="msg-name">' + escapeHtml(a.name) + '</div>' +
-                    '<div class="bubble">' + escapeHtml(m.text) + '</div>' +
+                    '<div class="bubble">' +
+                      '<div class="bubble-body" id="' + bid + '">' + escapeHtml(m.text) + '</div>' +
+                      '<button class="expand-btn" type="button" hidden aria-expanded="false" aria-controls="' + bid + '" data-body="' + bid + '" data-msg="' + escapeHtml(key) + '">▾ 전체보기</button>' +
+                    '</div>' +
                     '<div class="msg-time">' + escapeHtml(fmtTime(m.ts)) + '</div>' +
                   '</div>' +
                 '</div>';
       });
       body.innerHTML = html;
+
+      // 3줄을 넘는 긴 글만 접어 두고 ▾ 전체보기 버튼을 보여준다
+      Array.prototype.forEach.call(body.querySelectorAll('.bubble'), function(bub){
+        var txt = bub.querySelector('.bubble-body');
+        var btn = bub.querySelector('.expand-btn');
+        if(!txt || !btn) return;
+        var cs = window.getComputedStyle(txt);
+        var lh = parseFloat(cs.lineHeight);
+        if(!isFinite(lh) || lh <= 0) lh = (parseFloat(cs.fontSize) || 13.5) * 1.62;
+        if(txt.scrollHeight > lh * 3 + 2){
+          var key = btn.getAttribute('data-msg');
+          var expanded = !!(key && state.expanded[key]);
+          bub.classList.add('has-long');
+          btn.hidden = false;
+          if(expanded){
+            btn.setAttribute('aria-expanded', 'true');
+            btn.textContent = '▴ 접기';
+          }else{
+            txt.classList.add('is-collapsed');
+          }
+        }
+      });
     }
-    body.scrollTop = body.scrollHeight;
+    body.scrollTop = keepScroll ? prevScroll : 0;
     updateStats();
+  }
+
+  function toggleBubble(btn){
+    var id = btn.getAttribute('data-body');
+    var body = id ? document.getElementById(id) : null;
+    if(!body) return;
+    var key = btn.getAttribute('data-msg') || '';
+    var willExpand = body.classList.contains('is-collapsed');
+    var startH = body.getBoundingClientRect().height;
+    if(willExpand){
+      body.classList.remove('is-collapsed');
+      if(key) state.expanded[key] = true;
+    }else{
+      body.classList.add('is-collapsed');
+      if(key) delete state.expanded[key];
+    }
+    var endH = body.getBoundingClientRect().height;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(body.animate && !reduce && Math.abs(endH - startH) > 1){
+      body.classList.add('is-animating');
+      var anim = null;
+      try{
+        anim = body.animate(
+          [{ height: startH + 'px' }, { height: endH + 'px' }],
+          { duration: 280, easing: 'cubic-bezier(.2,.7,.2,1)' }
+        );
+      }catch(err){ anim = null; }
+      if(anim){
+        anim.onfinish = function(){ body.classList.remove('is-animating'); };
+        anim.oncancel = function(){ body.classList.remove('is-animating'); };
+      }else{
+        body.classList.remove('is-animating');
+      }
+    }
+    btn.setAttribute('aria-expanded', willExpand ? 'true' : 'false');
+    btn.textContent = willExpand ? '▴ 접기' : '▾ 전체보기';
   }
 
   function updateStats(){
@@ -772,7 +959,7 @@
     $('statMemo').textContent = String(todayCount);
     $('statWorking').textContent = '1/3';
     $('statToday').textContent = '5';
-    $('statMine').textContent = '2';
+    $('statMine').textContent = String(todoUi.items.filter(function(i){ return !i.done; }).length);
   }
 
   /* ───────── connection UI ───────── */
@@ -837,7 +1024,7 @@
     if(payload.data === null){
       if(key === '') state.remote.clear();
       else state.remote.delete(key.split('/')[0]);
-      renderChat();
+      renderChat(true);
       return;
     }
 
@@ -860,7 +1047,7 @@
         state.remote.set(leaf, Object.assign({}, payload.data, { _key: leaf }));
       }
     }
-    renderChat();
+    renderChat(true);
   }
 
   function fbPush(msg){
@@ -997,11 +1184,227 @@
     Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(b){
       b.setAttribute('aria-selected', b.getAttribute('data-tab') === name ? 'true' : 'false');
     });
-    Array.prototype.forEach.call(document.querySelectorAll('.panel'), function(p){
-      var isChat = p.id === 'panel-chat';
-      p.hidden = !(isChat ? name === 'chat' : p.id === 'panel-' + name);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-show]'), function(sec){
+      var shows = (sec.getAttribute('data-show') || '').split(' ');
+      sec.hidden = shows.indexOf(name) === -1;
     });
-    if(name === 'chat'){ var b = $('chatBody'); if(b) b.scrollTop = b.scrollHeight; }
+    if(name === 'chat' || name === 'all'){
+      var b = $('chatBody');
+      if(b) b.scrollTop = 0;
+    }
+  }
+
+  /* ───────── todos: 내가 해야 할 것 · 검토해야 할 것 ───────── */
+  var TODO_KEY = 'doni-company.todos.v1';
+  var TODO_SEED = [
+    { id:'r-shilla-v4', kind:'review', emoji:'🎬', title:'신라호텔 릴스 v4 최종 OK 여부', meta:'최종 수정본 확인 후 결재', order:1 },
+    { id:'r-xhs-v2', kind:'review', emoji:'📱', title:'샤오홍수 브이로그 v2 최종 OK 여부', meta:'수정본 확인 후 최종 결재', order:2 },
+    { id:'r-beauty', kind:'review', emoji:'💄', title:'뷰티 소재 포함·제외 최종 확인', meta:'릴스·샤오홍수에 넣을 뷰티 소재 방향', order:3 },
+    { id:'t-kmong', kind:'todo', emoji:'💼', title:'크몽 1호 심사 대기', meta:'3~7영업일 · 결과 나오면 알려드릴게요', order:4 },
+    { id:'t-housing', kind:'todo', emoji:'🏠', title:'연신내역 루체스테이션 청약 오픈', meta:'12/21(월) 10:00 · 놓치지 않게 챙겨요', order:5 },
+    { id:'t-upload', kind:'todo', emoji:'📤', title:'신라호텔 v4 · 샤오홍수 v2 업로드', meta:'최종 확정 후 업로드', order:6 },
+    { id:'t-deal', kind:'todo', emoji:'🛒', title:'2~3천원대 초특가 구매 여부', meta:'닥터바이트 구강유산균 4박스 10,900원 (박스당 2,725원)', order:7 }
+  ];
+  var todoUi = {
+    items: [],
+    remote: false,
+    openDone: { todo:false, review:false }
+  };
+
+  function cloneTodoSeed(){
+    return TODO_SEED.map(function(i){
+      return { id:i.id, kind:i.kind, emoji:i.emoji, title:i.title, meta:i.meta, order:i.order, done:false, doneAt:0 };
+    });
+  }
+  function loadTodoLocal(){
+    try{
+      var raw = localStorage.getItem(TODO_KEY);
+      if(!raw) return null;
+      var o = JSON.parse(raw);
+      return o && typeof o === 'object' ? o : null;
+    }catch(e){ return null; }
+  }
+  function saveTodoLocal(){
+    try{
+      localStorage.setItem(TODO_KEY, JSON.stringify({
+        savedAt: Date.now(),
+        items: todoUi.items.map(function(i){
+          return { id:i.id, kind:i.kind, emoji:i.emoji || '', title:i.title, meta:i.meta || '', order:i.order || 0, done:!!i.done, doneAt:i.doneAt || 0 };
+        })
+      }));
+    }catch(e){}
+  }
+  function applyTodoList(list){
+    if(!Array.isArray(list)) return;
+    var byId = {};
+    todoUi.items.forEach(function(i){ byId[i.id] = i; });
+    list.forEach(function(r){
+      if(!r || !r.id) return;
+      var cur = byId[r.id];
+      if(cur){
+        if(typeof r.title === 'string' && r.title) cur.title = r.title;
+        if(typeof r.meta === 'string') cur.meta = r.meta;
+        if(typeof r.emoji === 'string' && r.emoji) cur.emoji = r.emoji;
+        if(r.kind === 'review' || r.kind === 'todo') cur.kind = r.kind;
+        if(typeof r.order === 'number' && isFinite(r.order)) cur.order = r.order;
+        cur.done = !!r.done;
+        cur.doneAt = Number(r.doneAt) || 0;
+      }else{
+        var item = { id:r.id, kind:r.kind === 'review' ? 'review' : 'todo', emoji:r.emoji || '', title:r.title || '', meta:r.meta || '', order:(typeof r.order === 'number' && isFinite(r.order)) ? r.order : 99, done:!!r.done, doneAt:Number(r.doneAt) || 0 };
+        todoUi.items.push(item);
+        byId[item.id] = item;
+      }
+    });
+  }
+  function findTodo(id){
+    for(var i=0;i<todoUi.items.length;i++){ if(todoUi.items[i].id === id) return todoUi.items[i]; }
+    return null;
+  }
+  function todoItemHtml(it){
+    var isDone = !!it.done;
+    return '<li class="todo-item' + (isDone ? ' is-done' : '') + '" data-id="' + escapeHtml(it.id) + '">' +
+      '<span class="todo-ico" aria-hidden="true">' + escapeHtml(isDone ? '✔' : (it.emoji || (it.kind === 'review' ? '🔍' : '📌'))) + '</span>' +
+      '<div class="todo-main">' +
+        '<p class="todo-text">' + escapeHtml(it.title) + '</p>' +
+        (it.meta ? '<p class="todo-meta">' + escapeHtml(it.meta) + '</p>' : '') +
+      '</div>' +
+      (isDone
+        ? '<button class="done-btn undo" type="button" data-act="undo" data-id="' + escapeHtml(it.id) + '">되돌리기</button>'
+        : '<button class="done-btn" type="button" data-act="done" data-id="' + escapeHtml(it.id) + '">' + (it.kind === 'review' ? '처리함' : '완료') + '</button>') +
+    '</li>';
+  }
+  function renderTodoKind(kind){
+    var all = todoUi.items.filter(function(i){ return i.kind === kind; }).sort(function(a,b){ return (a.order || 0) - (b.order || 0); });
+    var open = all.filter(function(i){ return !i.done; });
+    var done = all.filter(function(i){ return i.done; }).sort(function(a,b){ return (b.doneAt || 0) - (a.doneAt || 0); });
+
+    var openUl = $(kind + 'List');
+    if(openUl){
+      openUl.innerHTML = open.length
+        ? open.map(todoItemHtml).join('')
+        : '<li class="todo-empty">' + (kind === 'review' ? '검토할 게 다 끝났어요. 깔끔해요 ✨' : '해야 할 게 다 끝났어요. 오늘도 수고했어요 ✨') + '</li>';
+    }
+
+    var doneBlock = $(kind + 'DoneBlock');
+    var doneToggle = $(kind + 'DoneToggle');
+    var doneList = $(kind + 'DoneList');
+    var doneCount = $(kind + 'DoneCount');
+    if(doneBlock){
+      doneBlock.hidden = done.length === 0;
+      var openDone = !!todoUi.openDone[kind];
+      if(doneCount) doneCount.textContent = String(done.length);
+      if(doneToggle){
+        doneToggle.setAttribute('aria-expanded', openDone ? 'true' : 'false');
+        var arrow = doneToggle.querySelector('.dt-arrow');
+        if(arrow) arrow.textContent = openDone ? '▴' : '▾';
+      }
+      if(doneList){
+        doneList.hidden = !openDone;
+        doneList.innerHTML = done.map(todoItemHtml).join('');
+      }
+    }
+
+    var countEl = $(kind + 'Count');
+    if(countEl){
+      countEl.textContent = open.length ? (open.length + '건 남음') : '모두 완료 ✓';
+      countEl.classList.toggle('zero', open.length === 0);
+    }
+    var tabCount = $('tabCount-' + kind);
+    if(tabCount){
+      tabCount.textContent = String(open.length);
+      tabCount.classList.toggle('zero', open.length === 0);
+    }
+  }
+  function renderTodos(){
+    renderTodoKind('todo');
+    renderTodoKind('review');
+    if($('statMine')) $('statMine').textContent = String(todoUi.items.filter(function(i){ return !i.done; }).length);
+    updateTodoSyncNote();
+  }
+  function updateTodoSyncNote(){
+    var msg = todoUi.remote
+      ? '💾 완료 상태가 실시간 DB에 저장돼요'
+      : '💾 완료 상태가 이 브라우저에 저장돼요 (새로고침해도 유지)';
+    ['todoSyncNote','reviewSyncNote'].forEach(function(id){
+      var el = $(id); if(el) el.textContent = msg;
+    });
+  }
+  function todoBase(){
+    return state.dbUrl.replace(/\/+$/,'') + '/todos';
+  }
+  function setTodoDone(id, done){
+    var it = findTodo(id); if(!it) return;
+    it.done = !!done;
+    it.doneAt = done ? Date.now() : 0;
+    if(done) todoUi.openDone[it.kind] = true;
+    saveTodoLocal();
+    renderTodos();
+    if(done) toast((it.kind === 'review' ? '처리 완료!' : '완료!') + ' 완료됨으로 옮겼어요 · 되돌리기 가능');
+    else toast('되돌렸어요 · 다시 목록으로 옮겼어요');
+    if(todoUi.remote && state.dbUrl){
+      fetch(todoBase() + '/' + encodeURIComponent(id) + '.json', {
+        method:'PATCH',
+        headers:{ 'Content-Type':'application/json' },
+        body: JSON.stringify({ done: !!done, doneAt: it.doneAt })
+      }).then(function(res){
+        if(!res.ok) throw new Error('HTTP ' + res.status);
+      }).catch(function(){
+        todoUi.remote = false;
+        updateTodoSyncNote();
+        toast('완료는 됐어요 · DB 연결이 끊겨 이 브라우저에 저장했어요');
+      });
+    }
+  }
+  function seedRemoteTodos(){
+    var payload = {};
+    todoUi.items.forEach(function(i){
+      payload[i.id] = { kind:i.kind, emoji:i.emoji || '', title:i.title, meta:i.meta || '', order:i.order || 0, done:!!i.done, doneAt:i.doneAt || 0 };
+    });
+    return fetch(todoBase() + '.json', {
+      method:'PUT',
+      headers:{ 'Content-Type':'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function(res){
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      todoUi.remote = true;
+      updateTodoSyncNote();
+    }).catch(function(){
+      todoUi.remote = false;
+      updateTodoSyncNote();
+    });
+  }
+  function loadRemoteTodos(){
+    if(!state.dbUrl){ todoUi.remote = false; updateTodoSyncNote(); return; }
+    fetch(todoBase() + '.json').then(function(res){
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).then(function(data){
+      if(!data || typeof data !== 'object'){ return seedRemoteTodos(); }
+      var ids = Object.keys(data);
+      if(!ids.length){ return seedRemoteTodos(); }
+      var list = ids.map(function(id){
+        var r = data[id] || {};
+        return {
+          id:id, kind:r.kind, emoji:r.emoji, title:r.title, meta:r.meta,
+          order:(typeof r.order === 'number') ? r.order : (Number(r.order) || 99),
+          done:!!r.done, doneAt:Number(r.doneAt) || 0
+        };
+      });
+      applyTodoList(list);
+      todoUi.remote = true;
+      saveTodoLocal();
+      renderTodos();
+    }).catch(function(){
+      todoUi.remote = false;
+      updateTodoSyncNote();
+    });
+  }
+  function initTodos(){
+    todoUi.items = cloneTodoSeed();
+    var local = loadTodoLocal();
+    if(local && Array.isArray(local.items)) applyTodoList(local.items);
+    renderTodos();
+    loadRemoteTodos();
   }
 
   /* ───────── boot ───────── */
@@ -1040,6 +1443,26 @@
     // tabs
     Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(b){
       b.addEventListener('click', function(){ selectTab(b.getAttribute('data-tab')); });
+    });
+
+    // todos: 완료/되돌리기 · 완료됨 펼치기 · 긴 글 ▾ 전체보기
+    ['todo','review'].forEach(function(kind){
+      var tg = $(kind + 'DoneToggle');
+      if(tg) tg.addEventListener('click', function(){
+        todoUi.openDone[kind] = !todoUi.openDone[kind];
+        renderTodoKind(kind);
+      });
+    });
+    document.addEventListener('click', function(e){
+      var t = e.target;
+      if(!t || !t.closest) return;
+      var doneBtn = t.closest('.done-btn');
+      if(doneBtn){
+        setTodoDone(doneBtn.getAttribute('data-id'), doneBtn.getAttribute('data-act') !== 'undo');
+        return;
+      }
+      var exBtn = t.closest('.expand-btn');
+      if(exBtn) toggleBubble(exBtn);
     });
 
     // modal
@@ -1105,8 +1528,10 @@
     }else{
       setConnBadge('로컬 모드','local');
     }
+    initTodos();
     renderChat();
     updateMigrateUI();
+    selectTab('all');
   }
 
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
