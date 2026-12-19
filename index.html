@@ -1070,18 +1070,30 @@
     expandMsgBubble(el);
     var body = $('chatBody');
     var card = $('sec-chat');
-    if(card && card.scrollIntoView){
-      try{ card.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e){ card.scrollIntoView(); }
-    }
     requestAnimationFrame(function(){
-      var br = body.getBoundingClientRect();
-      var er = el.getBoundingClientRect();
-      var target = body.scrollTop + (er.top - br.top) - Math.max(8, (body.clientHeight - er.height) / 2);
-      target = Math.max(0, target);
-      if(body.scrollTo){
-        try{ body.scrollTo({ top: target, behavior:'smooth' }); }catch(e){ body.scrollTop = target; }
+      var scrollable = body.scrollHeight > body.clientHeight + 4;
+      if(scrollable){
+        // 데스크톱: 대화창 안에서 스크롤 — 해당 글을 가운데에 가깝게
+        if(card && card.scrollIntoView){
+          try{ card.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e){ card.scrollIntoView(); }
+        }
+        var br = body.getBoundingClientRect();
+        var er = el.getBoundingClientRect();
+        var target = body.scrollTop + (er.top - br.top) - Math.max(8, (body.clientHeight - er.height) / 2);
+        target = Math.max(0, target);
+        if(body.scrollTo){
+          try{ body.scrollTo({ top: target, behavior:'smooth' }); }catch(e){ body.scrollTop = target; }
+        }else{
+          body.scrollTop = target;
+        }
       }else{
-        body.scrollTop = target;
+        // 모바일: 대화창이 페이지와 함께 스크롤 — 헤더·접기 버튼은 남기고 해당 글을 맨 위로
+        var head = card ? card.querySelector('.chat-head') : null;
+        var bar = card ? card.querySelector('.chat-toggle-row') : null;
+        var offset = (head ? head.offsetHeight : 0) + (bar ? bar.offsetHeight : 0) + 10;
+        var top = window.pageYOffset + el.getBoundingClientRect().top - offset;
+        top = Math.max(0, top);
+        try{ window.scrollTo({ top: top, behavior:'smooth' }); }catch(e){ window.scrollTop = top; }
       }
     });
     Array.prototype.forEach.call(body.querySelectorAll('.msg.is-target'), function(o){ o.classList.remove('is-target'); });
