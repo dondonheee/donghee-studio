@@ -35,6 +35,29 @@
 
 `완료` / `처리함` / `되돌리기` 버튼 클릭은 항목 링크 이동과 분리돼 있습니다.
 
+## 초특가 · 다음에 챙길 것 바로가기
+
+`전체` 탭 아래쪽 참고 카드의 각 행은 전부 새 탭(`target="_blank" rel="noopener"`)으로 열리는 링크(`a.row-link`)이고, 오른쪽 `↗`가 링크 표시입니다.
+
+### 🔥 오늘 챙긴 초특가 (2026-12-18 10:00 딜 구독 · 전부 실제 상품 페이지)
+
+| 항목 | 몰 | 링크 |
+| --- | --- | --- |
+| 부사 사과 4kg | 11번가 | https://www.11st.co.kr/products/3697569010 |
+| 어헤즈 트리트먼트 300ml | 이유몰 | https://www.eyoumall.co.kr/shop/goods/item_view.php?no=636787 |
+| 쓰리업 캡슐세제 200개입 | G마켓 | https://item.gmarket.co.kr/Item?goodscode=4822620902 |
+| 정관장 이너제틱 4포 | 네이버 브랜드스토어 | https://brand.naver.com/kgcshop/products/13657374657 |
+| 아스토니쉬 핸드워시 600ml | 카카오톡 톡딜 | https://store.kakao.com/astonish/products/269070566 |
+| 레이비 산양유 바디워시 세트 | 무신사 | https://www.musinsa.com/products/5823571 |
+
+### 📌 다음에 챙길 것
+
+| 항목 | 이동 |
+| --- | --- |
+| 메디힐 패밀리세일 (12/21 09:59까지) | https://brand.naver.com/mediheal/products/13893384780 |
+| 체험단 당첨 발표 확인 (12/21 · 12/23 · 12/28) | 행 클릭 → 뷰티의여왕 신청내역 https://bqueens.net/mypage · 아래 칩 `택배의여왕 ↗` https://tqueens.net/mypage · `강남맛집 ↗` https://xn--939au0g4vj8sq.net/mypage (각 사이트 로그인 필요) |
+| 무신사 체험단 신청 | https://www.musinsa.com/preuser/main — 모집 중 체험단 목록 (신청은 무신사 앱에서만) |
+
 ## 할 일 · 검토 저장 방식
 
 `/todos` 노드에 항목을 저장합니다(없으면 기본 항목으로 시드). 각 항목은

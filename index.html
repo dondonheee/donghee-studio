@@ -299,8 +299,36 @@
   .deal{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px dashed var(--line-soft);font-size:13px}
   .deal:last-child{border-bottom:none}
   .deal b{color:#3f3357;font-weight:700}
-  .deal span{color:#c05f92;font-weight:800;white-space:nowrap}
+  .deal .price{color:#c05f92;font-weight:800;white-space:nowrap}
   .deal small{display:block;color:#a9a2b8;font-size:11px;font-weight:600}
+
+  /* ── linkable rows (초특가 · 다음에 챙길 것) ── */
+  a.row-link{display:flex;flex:1;min-width:0;gap:10px;align-items:flex-start;text-decoration:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .row-go{
+    flex:0 0 auto;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:999px;
+    background:#f8f4ff;border:1px solid #ece1ff;color:#a08ad4;font-size:11px;font-weight:800;line-height:1;
+    transition:background .15s ease,border-color .15s ease,color .15s ease;
+  }
+  a.row-link:hover .row-go,a.row-link:focus-visible .row-go{background:#efe4ff;border-color:#d9c5fb;color:#7a49e8}
+  a.row-link:focus-visible{outline:2px solid #c9b3f7;outline-offset:2px;border-radius:12px}
+  a.deal{align-items:center;padding:9px 8px;margin:0 -8px;border-radius:12px;transition:background .15s ease}
+  a.deal:hover{background:#fbf7ff}
+  a.deal:active{background:#f4edff}
+  .deal-side{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto}
+  .deal-side .row-go{width:20px;height:20px}
+  .list li > a.row-link{margin:-6px -6px;padding:6px 6px;border-radius:12px;transition:background .15s ease}
+  .list li > a.row-link:hover{background:#fbf7ff}
+  .list li > a.row-link:active{background:#f4edff}
+  .list li > a.row-link .row-go{align-self:center;margin-left:auto}
+  .list li.row-li-extra{flex-direction:column;align-items:stretch;gap:5px}
+  .list li.row-li-extra > a.row-link{flex:0 0 auto}
+  .row-plats{display:flex;flex-wrap:wrap;gap:6px;margin-left:29px}
+  .row-plats a{
+    display:inline-flex;align-items:center;gap:3px;padding:3px 9px 4px;border-radius:999px;
+    background:#f6f1ff;border:1px solid #e8dcfb;color:#7f61b8;font-size:11px;font-weight:800;line-height:1.4;text-decoration:none;
+    transition:background .15s ease,border-color .15s ease,color .15s ease;
+  }
+  .row-plats a:hover{background:#efe4ff;border-color:#d9c5fb;color:#6a3fd6}
   .note{
     margin-top:12px;font-size:11.5px;color:#8f87a3;background:#fbf8ff;border:1px dashed var(--line);
     border-radius:12px;padding:10px 12px;line-height:1.6;
@@ -668,20 +696,23 @@
       <div class="card">
         <h2 class="sec-title"><span class="ico">🔥</span>오늘 챙긴 초특가</h2>
         <p class="sec-sub">12월 18일 오전 10시 딜 구독</p>
-        <div class="deal"><div><b>부사 사과 4kg</b><small>11번가</small></div><span>9,950원</span></div>
-        <div class="deal"><div><b>아제 트리트먼트</b><small>이유몰</small></div><span>2,999원</span></div>
-        <div class="deal"><div><b>쓰리업 캡슐</b><small>G마켓</small></div><span>12,520원</span></div>
-        <div class="deal"><div><b>정관장 이너서틱</b><small>특가</small></div><span>3,500원</span></div>
-        <div class="deal"><div><b>애스토니시 핸드워시</b><small>카카오톡 선물하기</small></div><span>3,100원</span></div>
-        <div class="deal"><div><b>르아이비 바디수트</b><small>무신사</small></div><span>특가</span></div>
+        <a class="deal row-link" href="https://www.11st.co.kr/products/3697569010" target="_blank" rel="noopener"><div><b>부사 사과 4kg</b><small>11번가</small></div><span class="deal-side"><span class="price">9,950원</span><span class="row-go" aria-hidden="true">↗</span></span></a>
+        <a class="deal row-link" href="https://www.eyoumall.co.kr/shop/goods/item_view.php?no=636787" target="_blank" rel="noopener"><div><b>어헤즈 트리트먼트 300ml</b><small>이유몰</small></div><span class="deal-side"><span class="price">2,999원</span><span class="row-go" aria-hidden="true">↗</span></span></a>
+        <a class="deal row-link" href="https://item.gmarket.co.kr/Item?goodscode=4822620902" target="_blank" rel="noopener"><div><b>쓰리업 캡슐세제 200개입</b><small>G마켓</small></div><span class="deal-side"><span class="price">12,520원</span><span class="row-go" aria-hidden="true">↗</span></span></a>
+        <a class="deal row-link" href="https://brand.naver.com/kgcshop/products/13657374657" target="_blank" rel="noopener"><div><b>정관장 이너제틱 4포</b><small>네이버 브랜드스토어</small></div><span class="deal-side"><span class="price">3,500원</span><span class="row-go" aria-hidden="true">↗</span></span></a>
+        <a class="deal row-link" href="https://store.kakao.com/astonish/products/269070566" target="_blank" rel="noopener"><div><b>아스토니쉬 핸드워시 600ml</b><small>카카오톡 톡딜</small></div><span class="deal-side"><span class="price">3,100원</span><span class="row-go" aria-hidden="true">↗</span></span></a>
+        <a class="deal row-link" href="https://www.musinsa.com/products/5823571" target="_blank" rel="noopener"><div><b>레이비 산양유 바디워시 세트</b><small>무신사</small></div><span class="deal-side"><span class="price">12,610원</span><span class="row-go" aria-hidden="true">↗</span></span></a>
       </div>
       <div class="card">
         <h2 class="sec-title"><span class="ico">📌</span>다음에 챙길 것</h2>
         <p class="sec-sub">마감이 가까운 순서</p>
         <ul class="list">
-          <li><span class="tick wait">·</span><div>메디힐 패밀리세일<small>12/21 09:59까지 · 시크릿 코드 사용</small></div></li>
-          <li><span class="tick wait">·</span><div>체험단 당첨 발표 확인<small>12/21 · 12/23 · 12/28</small></div></li>
-          <li><span class="tick wait">·</span><div>무신사 체험단 신청<small>앱에서만 신청 가능 · 대표님 직접</small></div></li>
+          <li><a class="row-link" href="https://brand.naver.com/mediheal/products/13893384780" target="_blank" rel="noopener"><span class="tick wait">·</span><div>메디힐 패밀리세일<small>12/21 09:59까지 · 시크릿 코드 사용</small></div><span class="row-go" aria-hidden="true">↗</span></a></li>
+          <li class="row-li-extra">
+            <a class="row-link" href="https://bqueens.net/mypage" target="_blank" rel="noopener" aria-label="체험단 당첨 발표 확인 — 뷰티의여왕 신청내역"><span class="tick wait">·</span><div>체험단 당첨 발표 확인<small>12/21 · 12/23 · 12/28 · 뷰티의여왕</small></div><span class="row-go" aria-hidden="true">↗</span></a>
+            <div class="row-plats"><a href="https://tqueens.net/mypage" target="_blank" rel="noopener">택배의여왕 ↗</a><a href="https://xn--939au0g4vj8sq.net/mypage" target="_blank" rel="noopener">강남맛집 ↗</a></div>
+          </li>
+          <li><a class="row-link" href="https://www.musinsa.com/preuser/main" target="_blank" rel="noopener"><span class="tick wait">·</span><div>무신사 체험단 신청<small>앱에서만 신청 가능 · 대표님 직접</small></div><span class="row-go" aria-hidden="true">↗</span></a></li>
         </ul>
         <div class="note">딜 구독은 매일 10:00에 자동으로 돌아가요. 같은 딜은 다시 보내지 않아요.</div>
       </div>
