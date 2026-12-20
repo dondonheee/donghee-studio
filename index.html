@@ -147,7 +147,7 @@
   .panel[hidden]{display:none}
 
   /* ── chat ───────────────────────────── */
-  .chat-card{padding:0;overflow:hidden}
+  .chat-card{padding:0;overflow:hidden;overflow:clip}
   .chat-head{
     display:flex;align-items:center;gap:11px;padding:16px 18px 13px;border-bottom:1px solid var(--line-soft);
   }
@@ -225,7 +225,9 @@
   .empty{padding:28px 10px 32px;text-align:center;color:#a9a2b8;font-size:13px;line-height:1.7}
   .empty b{display:block;color:#6f6883;font-size:13.5px;margin-bottom:4px}
 
-  .composer{padding:14px 18px 18px;border-top:1px solid var(--line-soft);background:linear-gradient(180deg,#fff,#fdfbff)}
+  /* 입력창은 대화 목록 맨 위(최신 글 바로 위) — 래퍼는 display:contents라 입력줄만 화면 상단에 sticky로 붙는다 */
+  .composer{display:contents}
+  .composer-opts{padding:14px 18px 0;margin-bottom:-4px;background:#fff}
   .row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
   .row + .row{margin-top:8px}
   .chip{
@@ -242,7 +244,14 @@
     padding:5px 10px;border-radius:999px;transition:.16s ease;
   }
   .tag:hover{background:#f7f0ff;color:#6d5a94}
-  .input-row{display:flex;gap:8px;align-items:center;margin-top:11px}
+  .input-row{
+    display:flex;gap:8px;align-items:center;
+    padding:9px 18px 12px;
+    position:-webkit-sticky;position:sticky;top:0;z-index:20;
+    background:rgba(255,255,255,.95);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-soft);
+  }
   .input-row input{
     flex:1;min-width:0;border:1px solid var(--line);background:#fff;border-radius:999px;
     padding:12px 16px;font-size:13.5px;color:var(--ink);font-family:inherit;outline:none;transition:.16s ease;
@@ -499,7 +508,10 @@
     .chat-body{padding:14px 14px 4px;max-height:none}
     .chat-toggle-row{padding:0 14px 12px}
     .chat-peek{width:calc(100% - 28px);margin:0 14px 14px}
-    .composer{padding:12px 14px 15px}
+    .composer-opts{padding:10px 14px 0}
+    .composer .chip{padding:6px 11px;font-size:11.5px}
+    .composer .tag{padding:4px 9px;font-size:11px}
+    .input-row{padding:8px 14px 11px}
     .bubble{font-size:13px}
     .input-row input,.field input{font-size:16px}
     .overlay{padding:0;align-items:flex-end}
@@ -615,7 +627,7 @@
       <div class="chat-hash" aria-hidden="true">#</div>
       <div class="chat-head-main">
         <p class="chat-title">도니컴퍼니</p>
-        <p class="chat-sub">최신 글이 맨 위 · 긴 글은 ▾ 전체보기로 펼쳐요</p>
+        <p class="chat-sub">위 입력창에 쓰면 바로 아래 최신 글로 · 긴 글은 ▾ 전체보기</p>
       </div>
       <span class="conn" id="connBadge"><span class="dot gray"></span>로컬 모드</span>
     </div>
@@ -623,18 +635,19 @@
       <button class="chat-toggle" id="chatToggle" type="button" aria-expanded="false" aria-controls="chatBody chatComposer">▾ 대화창 펼치기</button>
     </div>
     <button class="chat-peek" id="chatPeek" type="button" aria-label="최신 대화 미리보기 — 대화창 펼치기"></button>
-    <div class="chat-body" id="chatBody" aria-live="polite"></div>
     <div class="composer" id="chatComposer">
-      <div class="row" role="group" aria-label="작성자 선택">
-        <button class="chip" data-author="me" aria-pressed="true">대표(나)</button>
-        <button class="chip" data-author="doni" aria-pressed="false">피대리</button>
-        <button class="chip" data-author="muse" aria-pressed="false">뮤과장</button>
-        <button class="chip" data-author="gemini" aria-pressed="false">제팀장</button>
-      </div>
-      <div class="row" role="group" aria-label="빠른 태그">
-        <button class="tag" data-tag="오늘 한 일 완료!">오늘 한 일 완료!</button>
-        <button class="tag" data-tag="인수인계 확인">인수인계 확인</button>
-        <button class="tag" data-tag="수고했어요 🌸">수고했어요 🌸</button>
+      <div class="composer-opts">
+        <div class="row" role="group" aria-label="작성자 선택">
+          <button class="chip" data-author="me" aria-pressed="true">대표(나)</button>
+          <button class="chip" data-author="doni" aria-pressed="false">피대리</button>
+          <button class="chip" data-author="muse" aria-pressed="false">뮤과장</button>
+          <button class="chip" data-author="gemini" aria-pressed="false">제팀장</button>
+        </div>
+        <div class="row" role="group" aria-label="빠른 태그">
+          <button class="tag" data-tag="오늘 한 일 완료!">오늘 한 일 완료!</button>
+          <button class="tag" data-tag="인수인계 확인">인수인계 확인</button>
+          <button class="tag" data-tag="수고했어요 🌸">수고했어요 🌸</button>
+        </div>
       </div>
       <div class="input-row">
         <input id="msgInput" type="text" maxlength="500" autocomplete="off" enterkeyhint="send"
@@ -643,6 +656,7 @@
         <button class="send" id="sendBtn">올리기</button>
       </div>
     </div>
+    <div class="chat-body" id="chatBody" aria-live="polite"></div>
   </section>
 
   <!-- SECTION: INFO (전체 탭에서 참고용) -->
@@ -941,7 +955,7 @@
     state.chatCount = list.length;
     if(!list.length){
       body.innerHTML = '<div class="empty"><b>아직 메모가 없어요</b>' +
-        '아래에서 작성자를 고르고 첫 메모를 남겨 보세요.<br>' +
+        '위에서 작성자를 고르고 첫 메모를 남겨 보세요.<br>' +
         (state.dbUrl
           ? '실시간 채팅방에 연결돼 있어요 — 뮤과장·제팀장이 남긴 글도 여기에 같이 떠요.'
           : 'AI 연동에서 Firebase 주소를 넣으면 뮤과장·제팀장과 실시간으로 같이 써요.') +
@@ -1118,13 +1132,13 @@
           body.scrollTop = target;
         }
       }else{
-        // 모바일: 대화창이 페이지와 함께 스크롤 — 헤더·접기 버튼을 남겨도 해당 글이 첫 화면에 들어오면 헤더부터, 아니면 해당 글을 맨 위로
-        var head = card ? card.querySelector('.chat-head') : null;
-        var bar = card ? card.querySelector('.chat-toggle-row') : null;
-        var headerH = (head ? head.offsetHeight : 0) + (bar ? bar.offsetHeight : 0);
+        // 모바일: 대화창이 페이지와 함께 스크롤 — 카드가 첫 화면에 들어오면 헤더부터,
+        // 먼 글이면 상단에 붙는 입력줄 바로 아래로 해당 글이 오게
+        var inputRow = card ? card.querySelector('#chatComposer .input-row') : null;
+        var stickyH = inputRow ? inputRow.offsetHeight : 0;
         var cardTop = window.pageYOffset + card.getBoundingClientRect().top - 8;
         var elTop = window.pageYOffset + el.getBoundingClientRect().top;
-        var top = (elTop - cardTop <= window.innerHeight - 170) ? cardTop : (elTop - headerH - 8);
+        var top = (elTop - cardTop <= window.innerHeight - 170) ? cardTop : (elTop - stickyH - 12);
         top = Math.max(0, top);
         try{ window.scrollTo({ top: top, behavior:'smooth' }); }catch(e){ window.scrollTop = top; }
       }
@@ -1319,6 +1333,25 @@
   }
 
   /* ───────── send ───────── */
+  // 전송 직후 새 글이 맨 위(입력줄 바로 아래)에 보이게 — 이미 보이면 아무것도 움직이지 않는다
+  function revealNewest(){
+    var body = $('chatBody');
+    if(!body || body.hidden) return;
+    if(body.scrollHeight > body.clientHeight + 4){
+      // 데스크톱: 대화창 안쪽 스크롤을 맨 위로
+      try{ body.scrollTo({ top: 0, behavior: 'smooth' }); }catch(e){ body.scrollTop = 0; }
+      return;
+    }
+    var first = body.querySelector('.msg');
+    if(!first) return;
+    var bar = document.querySelector('#chatComposer .input-row');
+    var barH = bar ? bar.offsetHeight : 0;
+    var r = first.getBoundingClientRect();
+    if(r.top >= barH && r.top <= window.innerHeight - 90) return;
+    var y = Math.max(0, window.pageYOffset + body.getBoundingClientRect().top - barH - 4);
+    try{ window.scrollTo({ top: y, behavior: 'smooth' }); }catch(e){ window.scrollTo(0, y); }
+  }
+
   function send(){
     var input = $('msgInput');
     var text = (input.value || '').trim();
@@ -1331,6 +1364,7 @@
       fbPush(msg).then(function(){
         input.value = '';
         toast('채팅방에 올렸어요');
+        revealNewest();
       }).catch(function(err){
         toast('전송 실패 — 연결을 확인하고 다시 눌러 주세요');
         console.warn('push failed', err);
@@ -1340,6 +1374,7 @@
       saveLocal();
       input.value = '';
       renderChat();
+      revealNewest();
       btn.disabled = false;
       input.focus();
     }
@@ -1399,7 +1434,8 @@
   }
 
   /* ───────── tabs ───────── */
-  function selectTab(name){
+  function selectTab(name, opts){
+    opts = opts || {};
     Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(b){
       b.setAttribute('aria-selected', b.getAttribute('data-tab') === name ? 'true' : 'false');
     });
@@ -1414,6 +1450,18 @@
       var b = $('chatBody');
       if(b) b.scrollTop = 0;
     }
+    if(name === 'chat' && opts.scrollChat) scrollChatIntoView();
+  }
+
+  // 모바일에서 대화 탭을 누르면 채팅 카드(헤더·입력창)가 바로 보이게 카드를 화면 위로 끌어올린다 (이미 보이면 가만히)
+  function scrollChatIntoView(){
+    if(window.innerWidth > 720) return;
+    var card = $('sec-chat');
+    if(!card || card.hidden) return;
+    var r = card.getBoundingClientRect();
+    if(r.top >= 8 && r.top <= window.innerHeight * 0.42) return;
+    var y = Math.max(0, window.pageYOffset + r.top - 8);
+    try{ window.scrollTo({ top: y, behavior: 'smooth' }); }catch(e){ window.scrollTo(0, y); }
   }
 
   /* ───────── todos: 내가 해야 할 것 · 검토해야 할 것 ───────── */
@@ -1685,7 +1733,7 @@
 
     // tabs
     Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(b){
-      b.addEventListener('click', function(){ selectTab(b.getAttribute('data-tab')); });
+      b.addEventListener('click', function(){ selectTab(b.getAttribute('data-tab'), { scrollChat: true }); });
     });
 
     // 대화창 접기/펼치기 토글 · 접힌 상태의 최신 미리보기
