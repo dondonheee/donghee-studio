@@ -1333,6 +1333,13 @@
   }
 
   /* ───────── send ───────── */
+  // 입력칸으로 포커스만 되돌린다 — preventScroll로 스크롤 애니메이션을 끊지 않게
+  function focusInput(){
+    var input = $('msgInput');
+    if(!input) return;
+    try{ input.focus({ preventScroll: true }); }catch(e){ input.focus(); }
+  }
+
   // 전송 직후 새 글이 맨 위(입력줄 바로 아래)에 보이게 — 이미 보이면 아무것도 움직이지 않는다
   function revealNewest(){
     var body = $('chatBody');
@@ -1355,28 +1362,29 @@
   function send(){
     var input = $('msgInput');
     var text = (input.value || '').trim();
-    if(!text){ input.focus(); return; }
+    if(!text){ focusInput(); return; }
     var msg = { author: state.author, text: text, ts: Date.now() };
     var btn = $('sendBtn');
     btn.disabled = true;
 
     if(state.dbUrl){
+      var sent = false;
       fbPush(msg).then(function(){
+        sent = true;
         input.value = '';
         toast('채팅방에 올렸어요');
-        revealNewest();
       }).catch(function(err){
         toast('전송 실패 — 연결을 확인하고 다시 눌러 주세요');
         console.warn('push failed', err);
-      }).then(function(){ btn.disabled = false; input.focus(); });
+      }).then(function(){ btn.disabled = false; focusInput(); if(sent) revealNewest(); });
     }else{
       state.local.push(msg);
       saveLocal();
       input.value = '';
       renderChat();
-      revealNewest();
       btn.disabled = false;
-      input.focus();
+      focusInput();
+      revealNewest();
     }
   }
 
@@ -1712,7 +1720,7 @@
         Array.prototype.forEach.call(document.querySelectorAll('.chip[data-author]'), function(o){
           o.setAttribute('aria-pressed', o === b ? 'true' : 'false');
         });
-        $('msgInput').focus();
+        $('msgInput').focus({ preventScroll: true });
       });
     });
 
@@ -1722,7 +1730,7 @@
         var input = $('msgInput');
         var t = b.getAttribute('data-tag');
         input.value = input.value ? (input.value.replace(/\s+$/,'') + ' ' + t) : t;
-        input.focus();
+        focusInput();
       });
     });
 
